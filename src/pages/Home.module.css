@@ -1,0 +1,93 @@
+.scene {
+  position: relative;
+  height: var(--scene-h);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--stage);
+}
+
+.unitProbe {
+  position: absolute;
+  width: calc(100 * var(--u));
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.caveHost {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.16),
+    transparent 25%,
+    transparent 62%,
+    rgba(0, 0, 0, 0.56)
+  );
+}
+
+@media (max-width: 1023px) {
+  .shade {
+    background: linear-gradient(
+      180deg,
+      rgba(2, 6, 11, 0.22),
+      transparent 24%,
+      rgba(2, 6, 11, 0.34) 55%,
+      rgba(2, 6, 11, 0.72)
+    );
+  }
+}
+
+.contentLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Below-cave Contact Band */
+.belowScene {
+  position: relative;
+  z-index: 4;
+  background: linear-gradient(180deg, rgba(2, 6, 11, 0) 0%, var(--night) 12%);
+  padding-top: clamp(3rem, 7vw, 5.5rem);
+  padding-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.contactPanel {
+  padding: clamp(2rem, 5vw, 3.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.contactHeading {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+  line-height: 1.1;
+  color: var(--white);
+}
+
+.contactButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

@@ -1,0 +1,126 @@
+.footerWrap {
+  position: relative;
+  z-index: 4;
+  padding: 2rem var(--container-pad) clamp(1.5rem, 4vw, 3rem);
+}
+
+.footerPanel {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 3.25rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr 1fr 1.15fr;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.logo {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  align-self: flex-start;
+}
+
+.brandName {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--white);
+}
+
+.descriptor {
+  font-size: 0.8125rem;
+  color: var(--ice-light);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sentence {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.colTitle {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ice-light);
+  margin-bottom: 1rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: var(--white);
+  font-size: 0.98rem;
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease;
+}
+
+.link:hover {
+  color: var(--ice-light);
+}
+
+.unitIcon {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--ice-light);
+}
+
+.regionText {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.bottom {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}

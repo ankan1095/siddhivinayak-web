@@ -1,0 +1,84 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: auto;
+}
+
+.burnHost {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.ui {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.uiDrop {
+  animation: dropOut 0.35s ease forwards;
+}
+
+.counter {
+  position: absolute;
+  left: calc(28 * var(--u));
+  bottom: calc(36.8 * var(--u));
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-stretch: normal;
+  font-size: calc(92 * var(--u));
+  --lh: calc(73.6 * var(--u));
+  letter-spacing: -0.035em;
+  color: var(--white);
+  text-shadow: var(--counter-shadow);
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .counter {
+    left: calc(18 * var(--u));
+    bottom: calc(28.4 * var(--u));
+    font-size: calc(66.7 * var(--u));
+    --lh: calc(53.36 * var(--u));
+  }
+}
+
+.track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--track);
+}
+
+.bar {
+  width: 100%;
+  height: 100%;
+  background: var(--white);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@keyframes dropOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, calc(10 * var(--u)), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    transition: opacity 0.2s linear;
+  }
+  .preloaderFading {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

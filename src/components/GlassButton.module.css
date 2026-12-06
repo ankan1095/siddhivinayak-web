@@ -1,0 +1,53 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.7rem;
+  font-family: var(--font-sans);
+  font-stretch: inherit;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--white);
+  white-space: nowrap;
+  user-select: none;
+  text-decoration: none;
+}
+
+.compact {
+  padding: 0.65rem 1.3rem;
+  font-size: 0.95rem;
+}
+
+.staticPill {
+  opacity: 0.8;
+  cursor: default;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.btn:hover .iconRight {
+  transform: translateX(3px);
+}
+
+.btn:hover .iconExternal {
+  transform: translate(2px, -2px);
+}
+
+.btn:hover .iconDown {
+  transform: translateY(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover .iconRight,
+  .btn:hover .iconExternal,
+  .btn:hover .iconDown {
+    transform: none;
+  }
+}

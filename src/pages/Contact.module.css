@@ -1,0 +1,165 @@
+.hero {
+  padding-top: clamp(6.25rem, 11vh, 8rem);
+  padding-bottom: clamp(2rem, 4vh, 3rem);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+@media (max-width: 899px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .emblemCol {
+    order: -1;
+    justify-self: start;
+  }
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.emblemCol {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.emblemWrap {
+  position: relative;
+  width: clamp(120px, 16vw, 210px);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emblemGlow {
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(97, 166, 246, 0.3),
+    rgba(255, 255, 255, 0.08) 45%,
+    transparent 72%
+  );
+  filter: blur(32px);
+  pointer-events: none;
+}
+
+.emblemImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 34px rgba(0, 10, 24, 0.56));
+}
+
+.cardSub {
+  font-size: 0.95rem;
+  color: var(--ice-light);
+  letter-spacing: 0.04em;
+}
+
+.sentence {
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  max-width: 44ch;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 720px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cardLink {
+  display: block;
+  height: 100%;
+}
+
+.card {
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  height: 100%;
+  min-height: 220px;
+}
+
+.cardTop {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cardValue {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.5vw, 2.15rem);
+  line-height: 1.2;
+  color: var(--cream);
+  overflow-wrap: anywhere;
+}
+
+.cardValueEmail {
+  font-size: clamp(1.08rem, 4.2vw, 1.85rem);
+}
+
+.cardAddress {
+  font-style: normal;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.cardActionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--accent-light);
+  font-size: 0.95rem;
+}
+
+.addressPanel {
+  padding: clamp(2rem, 4.5vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.addressFull {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  line-height: 1.25;
+  color: var(--cream);
+}
+
+.regLine {
+  color: var(--muted);
+  font-size: 0.95rem;
+}

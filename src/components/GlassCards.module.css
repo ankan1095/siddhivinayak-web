@@ -1,0 +1,236 @@
+.container {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+
+.card {
+  position: absolute;
+  width: calc(330 * var(--u));
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: var(--radius-card);
+  background: var(--glass-fill);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    var(--glass-shadow);
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: auto;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--glass-tint);
+  pointer-events: none;
+}
+
+.cardLeft {
+  left: calc(28 * var(--u));
+  top: 22%;
+}
+
+.cardRight {
+  right: calc(29 * var(--u));
+  top: 47%;
+}
+
+/* Mobile (<1024px): clean vertical flex stack — zero overlap with each other or bottom headline */
+@media (max-width: 1023px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: calc(12 * var(--u));
+    padding: calc(74 * var(--u)) calc(18 * var(--u)) calc(175 * var(--u));
+  }
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    margin-inline: auto;
+    background: rgba(6, 20, 42, 0.58);
+    border-color: rgba(186, 222, 255, 0.42);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.4);
+  }
+  .card::after {
+    background: rgba(8, 26, 52, 0.22);
+  }
+  .pillLink {
+    background: rgba(12, 38, 74, 0.72);
+    border-color: rgba(200, 228, 255, 0.48);
+  }
+  .pillLinkPrimary {
+    background: linear-gradient(
+      135deg,
+      rgba(78, 156, 252, 0.92),
+      rgba(44, 118, 224, 0.88)
+    );
+    border-color: rgba(210, 234, 255, 0.72);
+  }
+  .glassCanvas {
+    display: none;
+  }
+  .cardLeft,
+  .cardRight {
+    left: auto;
+    right: auto;
+    top: auto;
+  }
+}
+
+.glassCanvas {
+  position: absolute;
+  z-index: 0;
+  max-width: none;
+  pointer-events: none;
+}
+
+.body {
+  position: relative;
+  z-index: 2;
+  padding: calc(24 * var(--u)) calc(24 * var(--u)) calc(28 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+}
+
+.headRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.unitLogo {
+  height: calc(30 * var(--u));
+  min-height: 24px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+  flex-shrink: 0;
+}
+
+.tag {
+  font-size: max(11px, calc(12 * var(--u)));
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ice-light);
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-size: calc(28 * var(--u));
+  line-height: calc(34 * var(--u));
+  color: var(--white);
+}
+
+.text {
+  font-family: var(--font-sans);
+  font-size: calc(18 * var(--u));
+  line-height: calc(21.6 * var(--u));
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@media (max-width: 1023px) {
+  .body {
+    padding: calc(16 * var(--u)) calc(18 * var(--u)) calc(18 * var(--u));
+    gap: calc(7 * var(--u));
+  }
+  .title {
+    font-size: calc(22 * var(--u));
+    line-height: calc(26 * var(--u));
+  }
+  .text {
+    font-size: calc(14.5 * var(--u));
+    line-height: calc(18.5 * var(--u));
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: calc(6 * var(--u));
+}
+
+/* Perfected Liquid Glass pill buttons */
+.pillLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: calc(8 * var(--u)) calc(15 * var(--u));
+  border-radius: 99px;
+  font-size: max(12px, calc(13.5 * var(--u)));
+  line-height: 1.2;
+  color: var(--white);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.06)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  -webkit-backdrop-filter: blur(14px) saturate(1.55);
+  backdrop-filter: blur(14px) saturate(1.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 22px rgba(3, 14, 34, 0.3);
+  transition:
+    background 0.3s var(--ease-out-expo),
+    transform 0.3s var(--ease-out-expo),
+    box-shadow 0.3s var(--ease-out-expo);
+}
+
+.pillLinkPrimary {
+  background: linear-gradient(
+    135deg,
+    rgba(116, 182, 255, 0.58),
+    rgba(71, 145, 238, 0.38)
+  );
+  border-color: rgba(186, 222, 255, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 26px rgba(42, 118, 224, 0.32);
+}
+
+.pillLink:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.26),
+    rgba(255, 255, 255, 0.12)
+  );
+  transform: translateY(-1.5px);
+}
+
+.pillLinkPrimary:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(132, 194, 255, 0.74),
+    rgba(86, 158, 245, 0.52)
+  );
+}
+
+.pillLink:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .card {
+    background: var(--glass-solid);
+  }
+  .glassCanvas {
+    display: none;
+  }
+}

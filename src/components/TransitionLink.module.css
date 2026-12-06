@@ -1,0 +1,39 @@
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  background: rgba(6, 17, 32, 0.86);
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  backdrop-filter: blur(28px) saturate(1.4);
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
+}
+
+.coverActive {
+  pointer-events: all;
+}
+
+.leadingEdge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ice-light) 30%,
+    var(--ice) 70%,
+    transparent
+  );
+  box-shadow: 0 0 24px var(--ice);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .cover {
+    background: var(--stage);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

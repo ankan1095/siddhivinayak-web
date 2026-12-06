@@ -1,0 +1,72 @@
+:root {
+  /* Reference scale unit (1440x900 desktop, 415 phone) */
+  --u: min(calc(100vw / 1440), calc(100svh / 760));
+  --scene-h: 380vh;
+
+  /* Core Ice-Cave Palette */
+  --night: #02060B;
+  --stage: #061120;
+  --white: #FFFFFF;
+  --cream: #FFFFFF;
+  --muted: rgba(255, 255, 255, 0.72);
+  --black: #000000;
+  --ice: #61A6F6;
+  --ice-light: #9CC9FF;
+  --frost: #609ACA;
+  --track: rgba(31, 72, 91, 0.22);
+
+  /* Brand accents (retained for SV logo / Swapna subtle badge) */
+  --gold: #E9B949;
+  --gold-light: #FFD978;
+  --crimson: #C8102E;
+
+  /* Liquid Glass tokens (reference-matched) */
+  --glass-fill: rgba(255, 255, 255, 0.05);
+  --glass-pill-fill: rgba(255, 255, 255, 0.12);
+  --glass-tint: rgba(255, 255, 255, 0.16);
+  --glass-tint-hover: rgba(255, 255, 255, 0.22);
+  --glass-edge: rgba(255, 255, 255, 0.25);
+  --glass-edge-strong: rgba(255, 255, 255, 0.45);
+  --glass-shadow: 0 calc(16 * var(--u)) calc(50 * var(--u)) rgba(0, 20, 45, 0.12);
+  --glass-solid: rgba(6, 17, 32, 0.92);
+
+  --accent: var(--ice);
+  --accent-light: var(--ice-light);
+  --accent-fill: rgba(97, 166, 246, 0.85);
+  --accent-fill-hover: rgba(122, 182, 250, 0.95);
+
+  /* Shadows */
+  --dot-shadow: 0 calc(1 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, 0.16);
+  --counter-shadow: 0 calc(2 * var(--u)) calc(24 * var(--u)) rgba(20, 59, 78, 0.45);
+
+  /* Orbit Cursor */
+  --orbit-fill: rgba(255, 255, 255, 0.4);
+  --orbit-fill-hover: rgba(255, 255, 255, 0.5);
+
+  /* Typography */
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+
+  /* Radii & layout */
+  --radius-card: calc(28 * var(--u));
+  --radius-pill: 99px;
+  --container-max: 1280px;
+  --container-pad: clamp(1.25rem, 3.5vw, 2.5rem);
+  --section-py: clamp(4.5rem, 10vw, 7.5rem);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --u: min(calc(100vw / 415), calc(100svh / 760));
+    --scene-h: 300vh;
+    --radius-card: 22px;
+  }
+}
+
+body[data-theme='swapna'] {
+  --accent: #F2C66D;
+  --accent-light: #FFD978;
+}
